@@ -19,7 +19,7 @@ type BrandFilter = BrandId | "all";
 type CategoryFilter = CategoryId | "all";
 
 function pill(active: boolean) {
-  return `inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 ${
+  return `inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-bold sm:px-4 sm:py-2 sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 ${
     active
       ? "border-brand-600 bg-brand-600 text-white shadow-sm"
       : "border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
@@ -179,7 +179,7 @@ export default function CatalogBrowser({ initialSlug }: { initialSlug?: string }
       </div>
 
       {visible.length > 0 ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
           {visible.map((product) => (
             <ProductCard key={product.slug} product={product} onOpen={open} />
           ))}

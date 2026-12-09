@@ -89,7 +89,7 @@ export default function ProductModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex h-64 shrink-0 items-center justify-center bg-gradient-to-b from-mist to-white p-6 md:h-auto md:w-[42%] md:p-10">
+        <div className="flex h-56 shrink-0 items-center justify-center bg-mist p-5 md:h-auto md:w-[40%] md:p-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={productImage(product)}
