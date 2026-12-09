@@ -231,6 +231,7 @@ export const INQUIRY_STATUS_LABELS: Record<InquiryStatus, string> = {
 
 /** Subject options offered in the public contact form (Hebrew). */
 export const INQUIRY_SUBJECTS = [
+  "פנייה לגבי מוצר מהקטלוג",
   "ייצור מותג פרטי",
   "רכש סיטונאי / סידור מדפים",
   "שיתוף פעולה עסקי",

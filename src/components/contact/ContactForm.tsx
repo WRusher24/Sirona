@@ -6,7 +6,17 @@ import { INQUIRY_SUBJECTS } from "@/lib/content";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export default function ContactForm({ title }: { title: string }) {
+export default function ContactForm({
+  title,
+  initialSubject,
+  initialMessage,
+}: {
+  title: string;
+  /** Pre-filled subject (e.g. when arriving from a catalog product). */
+  initialSubject?: string;
+  /** Pre-filled message body. */
+  initialMessage?: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -107,10 +117,19 @@ export default function ContactForm({ title }: { title: string }) {
         <label htmlFor="subject" className="text-sm font-bold text-brand-900">
           נושא הפנייה <span className="text-brand-500">*</span>
         </label>
-        <select id="subject" name="subject" required defaultValue="" className="input-base">
+        <select
+          id="subject"
+          name="subject"
+          required
+          defaultValue={initialSubject ?? ""}
+          className="input-base"
+        >
           <option value="" disabled>
             בחרו את אופי הפנייה…
           </option>
+          {initialSubject && !INQUIRY_SUBJECTS.includes(initialSubject) && (
+            <option value={initialSubject}>{initialSubject}</option>
+          )}
           {INQUIRY_SUBJECTS.map((subject) => (
             <option key={subject} value={subject}>
               {subject}
@@ -128,7 +147,8 @@ export default function ContactForm({ title }: { title: string }) {
           name="message"
           required
           minLength={5}
-          rows={5}
+          rows={initialMessage ? 8 : 5}
+          defaultValue={initialMessage}
           placeholder="ספרו לנו בקצרה על הצורך שלכם — סוג מוצרים, כמויות, לוחות זמן…"
           className="input-base resize-y"
         />

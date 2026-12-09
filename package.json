@@ -3,10 +3,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/verify-catalog.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "catalog:verify": "node scripts/verify-catalog.mjs",
+    "catalog:images": "python3 scripts/extract-catalog-images.py"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",

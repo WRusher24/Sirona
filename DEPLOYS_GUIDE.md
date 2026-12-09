@@ -112,6 +112,8 @@ http://localhost:3000.
 | `npm run build`        | Production build                          |
 | `npm run start`        | Serve the production build                |
 | `npm run typecheck`    | TypeScript check (`tsc --noEmit`)         |
+| `npm run catalog:verify` | Validate the product catalog data + images (also runs before every build) |
+| `npm run catalog:images` | Re-extract catalog photos from the source PDF (see §9) |
 | `npx drizzle-kit push` | Apply schema changes to the database      |
 
 ---
@@ -215,3 +217,139 @@ Two things are worth backing up regularly:
 Factory defaults for all text and images are baked into the codebase, so a
 fresh installation always renders a complete website even with an empty
 database.
+
+---
+
+## 8. Automatic Deployment (Git push-to-deploy)
+
+Production is connected to the GitHub repository (`WRusher24/Sirona`). Once the
+repository is imported into Vercel (§5, Option A, steps 3–4) **every push to the
+`main` branch is built and published automatically** — there is nothing to
+upload by hand. Pushes to any other branch (or pull requests) get their own
+Preview URL and never touch production.
+
+One-time setup checklist (already done if the site is live):
+
+1. Vercel → *Add New → Project → Import* the `WRusher24/Sirona` repository.
+2. *Settings → Git*: **Production Branch = `main`**.
+3. *Settings → Environment Variables*: `DATABASE_URL`, `ADMIN_USERNAME`,
+   `ADMIN_PASSWORD`, `ADMIN_SECRET` (Production + Preview).
+4. Leave the build settings on their defaults (framework: Next.js, build
+   command `npm run build`). The build automatically runs
+   `scripts/verify-catalog.mjs` first, so a missing product image or a
+   malformed catalog entry **fails the build before anything is published** and
+   the previous live version stays online.
+
+Cloudflare Pages / Netlify work the same way (connect the repo, production
+branch `main`, build command `npm run build`), but they need a Node.js runtime
+for Next.js server rendering and the same four environment variables.
+
+A GitHub Actions workflow (`.github/workflows/ci.yml`) additionally runs
+`typecheck`, `catalog:verify` and `build` on every push to `main` and on every
+pull request, so problems are visible on GitHub even before the host builds.
+
+### Publishing a change
+
+```bash
+git checkout main
+git pull origin main
+# ...edit files...
+npm run typecheck && npm run build     # local safety net (see §9 for env vars)
+git add -A
+git commit -m "Describe the change"
+git push origin main                   # Vercel builds and publishes automatically
+```
+
+Follow the deployment in *Vercel → Deployments*. When it shows **Ready**, the
+change is live. To roll back, open a previous deployment and choose
+*Promote to Production* (or `git revert <sha>` and push).
+
+> The feature work for the catalog was prepared on the branch
+> `claude/nifty-mccarthy-oqjslm`. To publish it, merge that branch into `main`
+> (a pull request on GitHub, or `git checkout main && git merge claude/nifty-mccarthy-oqjslm && git push origin main`).
+
+---
+
+## 9. Product Catalog (קטלוג מוצרים)
+
+The public catalog is split per brand: **`/catalog/glanz`**, **`/catalog/heidy`**
+and **`/catalog/vix`** (nav item *קטלוג מוצרים* opens a dropdown with the three
+brands). `/catalog` is a small hub that links to them; old
+`/catalog?product=<slug>` links redirect to the right brand page. A brand page
+lists only that brand's products (category filter + search) and its texts live in
+`BRANDS` in `src/lib/catalog.ts`. It is a
+B2B showcase only — there is no cart or checkout. Each product opens a detail
+dialog whose main button, *צור קשר לגבי מוצר זה*, goes to
+`/contact?product=<slug>` where the inquiry subject and message are pre-filled
+with the product name, size and barcode. Inquiries are stored like any other
+(visible under **פניות** in `/admin`).
+
+| What                       | Where                                                       |
+| -------------------------- | ----------------------------------------------------------- |
+| Product data (single source of truth) | `src/data/catalog-products.json`                 |
+| Types, brands, categories, helpers | `src/lib/catalog.ts`                                 |
+| UI                         | `src/components/catalog/*`, `src/app/catalog/page.tsx`      |
+| Product photos             | `public/catalog/<slug>.webp` (transparent, max 900 px)      |
+| Original PDF (download button) | `public/catalog/sirona-glanz-product-catalog.pdf`       |
+| Build-time validation      | `scripts/verify-catalog.mjs` (runs as `prebuild`)           |
+| Image extraction tool      | `scripts/extract-catalog-images.py`                         |
+
+Data, photos and the PDF are static files committed to Git, so no database
+migration or extra environment variable is needed for the catalog.
+
+### Local testing
+
+```bash
+npm install
+npm run catalog:verify          # data + image integrity
+npm run typecheck
+# The build only needs the variable to exist; no database connection is made:
+DATABASE_URL=postgresql://u:p@127.0.0.1:5432/app_db npm run build
+DATABASE_URL=postgresql://u:p@127.0.0.1:5432/app_db npm run start
+```
+
+Open http://localhost:3000/catalog and check: the three brand pages, the
+category filter and search, opening a product (URL becomes `/catalog/<brand>?product=<slug>`, `Esc`
+closes it), and that *צור קשר לגבי מוצר זה* lands on `/contact` with the
+product pre-filled. (Without a database the site falls back to its built-in
+texts; submitting the form needs a real `DATABASE_URL`.)
+
+### Adding, editing or removing a product
+
+1. Edit `src/data/catalog-products.json` (copy an existing entry; `slug` is a
+   unique lowercase-ASCII id, `brand` ∈ `glanz|heidy|vix`, `category` ∈
+   `laundry|home|sanitary|hand-care|industrial`, optional `hazard` ∈
+   `bleach|acid|alcohol|industrial` adds a safety note).
+2. Put the photo at `public/catalog/<slug>.webp` (transparent WebP, ~900 px
+   tall) — or, for photos coming from a new PDF page, set `sourcePage` and run
+   the extraction tool below.
+3. Run `npm run catalog:verify`, then commit and push (§8).
+
+New brands or categories are added in `src/lib/catalog.ts` (`BRANDS`,
+`CATEGORIES`) and in the allowed lists in `scripts/verify-catalog.mjs`.
+
+### Re-generating photos from a new PDF
+
+Needs Python 3 with Pillow and `poppler-utils` (`pdfimages`):
+
+```bash
+pip install pillow
+npm run catalog:images -- path/to/new-catalog.pdf
+```
+
+Each product's `sourcePage` tells the tool which PDF page to read; it extracts
+the embedded photo with its transparency mask, trims it and writes
+`public/catalog/<slug>.webp`. To change the downloadable PDF, replace
+`public/catalog/sirona-glanz-product-catalog.pdf` (keep the file name).
+
+### Data notes (from the source PDF)
+
+- Dish liquid "אולטרא 24%" is printed in the PDF as "750 ליטר"; it is shown as
+  **750 מ״ל** (the printed volume is clearly a typo).
+- Barcode `7290014400023` appears twice in the PDF (toilet cleaner and bath
+  master); it is kept only on the toilet cleaner. Entries printed with
+  `00000000000` and the Vixifoam page (no barcode) show no barcode.
+- Descriptions are short factual summaries of the name, size and packaging in
+  the PDF; the PDF itself contains no usage text, so the safety notes are
+  general guidance plus a pointer to the product label.
+

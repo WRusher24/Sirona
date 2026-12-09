@@ -11,6 +11,7 @@ import { getContentMap } from "@/lib/server/content-store";
 import Reveal from "@/components/site/Reveal";
 import { CmsImage, Eyebrow } from "@/components/site/ui";
 import ContactForm from "@/components/contact/ContactForm";
+import { getProductBySlug, inquiryMessage, inquirySubject } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "צור קשר",
@@ -18,8 +19,14 @@ export const metadata: Metadata = {
     "צרו קשר עם סירונה דטרגנטים בע״מ — אזור התעשייה סח׳נין, טלפון 04-674-3355. פניות B2B לייצור מותג פרטי, רכש סיטונאי ושיתופי פעולה.",
 };
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ product?: string }>;
+}) {
   const c = await getContentMap();
+  const { product: productSlug } = await searchParams;
+  const product = getProductBySlug(productSlug);
 
   const website = c["contact.website"].trim();
   const websiteHref = /^https?:\/\//i.test(website) ? website : `https://${website}`;
@@ -90,7 +97,12 @@ export default async function ContactPage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-24 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_1fr]">
           <Reveal>
-            <ContactForm title={c["contact.form.title"]} />
+            <ContactForm
+              key={product?.slug ?? "general"}
+              title={c["contact.form.title"]}
+              initialSubject={product ? inquirySubject(product) : undefined}
+              initialMessage={product ? inquiryMessage(product) : undefined}
+            />
           </Reveal>
 
           <div className="space-y-8">
