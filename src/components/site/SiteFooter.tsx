@@ -25,6 +25,7 @@ export default async function SiteFooter() {
           <h3 className="text-sm font-extrabold uppercase tracking-wide text-brand-700">ניווט</h3>
           <ul className="mt-4 space-y-2.5 text-sm font-medium text-slate-600">
             <li><Link href="/" className="transition-colors hover:text-brand-600">עמוד הבית</Link></li>
+            <li><Link href="/catalog" className="transition-colors hover:text-brand-600">קטלוג מוצרים</Link></li>
             <li><Link href="/private-label" className="transition-colors hover:text-brand-600">מותג פרטי וייצור</Link></li>
             <li><Link href="/contact" className="transition-colors hover:text-brand-600">צור קשר</Link></li>
             <li>

@@ -8,6 +8,7 @@ import SiteLogo from "./SiteLogo";
 
 const NAV_ITEMS = [
   { href: "/", label: "בית" },
+  { href: "/catalog", label: "קטלוג מוצרים" },
   { href: "/private-label", label: "מותג פרטי וייצור" },
   { href: "/contact", label: "צור קשר" },
 ];

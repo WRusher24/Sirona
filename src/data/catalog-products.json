@@ -1,0 +1,739 @@
+[
+  {
+    "slug": "glanz-floor-cleaner-garden-4l",
+    "sourcePage": 3,
+    "brand": "glanz",
+    "category": "home",
+    "name": "נוזל לשטיפת רצפות גלאנז",
+    "variant": "נסיכת הגן",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400061",
+    "summary": "נוזל לשטיפת רצפות בניחוח נסיכת הגן.",
+    "description": "נוזל לשטיפת רצפות מסדרת Glänz בניחוח נסיכת הגן, באריזת 4 ליטר עם ידית אחיזה. מתאים לשטיפה שוטפת של רצפות בבית ובעסק."
+  },
+  {
+    "slug": "glanz-floor-cleaner-lavender-4l",
+    "sourcePage": 4,
+    "brand": "glanz",
+    "category": "home",
+    "name": "נוזל לשטיפת רצפות גלאנז",
+    "variant": "לבנדר",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400184",
+    "summary": "נוזל לשטיפת רצפות בניחוח לבנדר.",
+    "description": "נוזל לשטיפת רצפות מסדרת Glänz בניחוח לבנדר, באריזת 4 ליטר עם ידית אחיזה. מתאים לשטיפה שוטפת של רצפות בבית ובעסק."
+  },
+  {
+    "slug": "glanz-limax-bleach-x10-4l",
+    "sourcePage": 5,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "אקונומיקה ליימקס פי 10",
+    "variant": "ממיס שומנים",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400207",
+    "summary": "אקונומיקה ליימקס פי 10 עם יכולת המסת שומנים.",
+    "description": "אקונומיקה מסדרת Limax של Glänz בגרסת פי 10 ממיסי שומנים, באריזת 4 ליטר. מיועדת לניקוי וחיטוי משטחים.",
+    "hazard": "bleach"
+  },
+  {
+    "slug": "glanz-limax-bleach-thick-4l",
+    "sourcePage": 6,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "אקונומיקה ליימקס סמיכה",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400344",
+    "summary": "אקונומיקה סמיכה מסדרת ליימקס.",
+    "description": "אקונומיקה סמיכה מסדרת Limax של Glänz, באריזת 4 ליטר. מיועדת לניקוי וחיטוי משטחים.",
+    "hazard": "bleach"
+  },
+  {
+    "slug": "glanz-scented-bleach-4l",
+    "sourcePage": 7,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "גלאנז אקונומיקה ריחנית",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400054",
+    "summary": "אקונומיקה ריחנית באריזה משפחתית.",
+    "description": "אקונומיקה ריחנית של Glänz באריזת 4 ליטר, לניקוי וחיטוי משטחים.",
+    "hazard": "bleach"
+  },
+  {
+    "slug": "heidy-scented-bleach-4l",
+    "sourcePage": 8,
+    "brand": "heidy",
+    "category": "sanitary",
+    "name": "האיידי אקונומיקה ריחנית",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400795",
+    "summary": "אקונומיקה ריחנית מבית Heidy.",
+    "description": "אקונומיקה ריחנית של Heidy באריזת 4 ליטר, לניקוי וחיטוי משטחים.",
+    "hazard": "bleach"
+  },
+  {
+    "slug": "glanz-ultra-dish-melon-750ml",
+    "sourcePage": 9,
+    "brand": "glanz",
+    "category": "home",
+    "name": "אולטרא נוזל כלים 24%",
+    "variant": "מלון",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "barcode": "7290014400144",
+    "summary": "נוזל כלים מרוכז 24% בניחוח מלון.",
+    "description": "נוזל כלים אולטרא 24% של Glänz בניחוח מלון, באריזת 750 מ״ל עם פקק פתיחה מהירה."
+  },
+  {
+    "slug": "glanz-ultra-dish-berries-750ml",
+    "sourcePage": 10,
+    "brand": "glanz",
+    "category": "home",
+    "name": "אולטרא נוזל כלים 24%",
+    "variant": "פירות יער",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "barcode": "7290014400030",
+    "summary": "נוזל כלים מרוכז 24% בניחוח פירות יער.",
+    "description": "נוזל כלים אולטרא 24% של Glänz בניחוח פירות יער, באריזת 750 מ״ל עם פקק פתיחה מהירה."
+  },
+  {
+    "slug": "glanz-ultra-dish-citrus-750ml",
+    "sourcePage": 11,
+    "brand": "glanz",
+    "category": "home",
+    "name": "אולטרא נוזל כלים 24%",
+    "variant": "פרדסים",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "barcode": "7290014400146",
+    "summary": "נוזל כלים מרוכז 24% בניחוח פרדסים.",
+    "description": "נוזל כלים אולטרא 24% של Glänz בניחוח פרדסים, באריזת 750 מ״ל עם פקק פתיחה מהירה."
+  },
+  {
+    "slug": "glanz-dish-liquid-lemon-1-5l",
+    "sourcePage": 12,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז נוזל כלים",
+    "variant": "לימון",
+    "sizes": [
+      "1.5 ליטר"
+    ],
+    "barcode": "7290014400122",
+    "summary": "נוזל כלים בניחוח לימון, אריזה גדולה.",
+    "description": "נוזל כלים של Glänz בניחוח לימון, באריזה חסכונית של 1.5 ליטר."
+  },
+  {
+    "slug": "glanz-dish-liquid-lemon-750ml",
+    "sourcePage": 13,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז נוזל כלים",
+    "variant": "לימון",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "barcode": "7290014400016",
+    "summary": "נוזל כלים בניחוח לימון.",
+    "description": "נוזל כלים של Glänz בניחוח לימון, באריזת 750 מ״ל."
+  },
+  {
+    "slug": "glanz-dish-liquid-apple-1-5l",
+    "sourcePage": 14,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז נוזל כלים",
+    "variant": "תפוחים",
+    "sizes": [
+      "1.5 ליטר"
+    ],
+    "barcode": "7290014400139",
+    "summary": "נוזל כלים בניחוח תפוחים, אריזה גדולה.",
+    "description": "נוזל כלים של Glänz בניחוח תפוחים, באריזה חסכונית של 1.5 ליטר."
+  },
+  {
+    "slug": "glanz-dish-liquid-apple-750ml",
+    "sourcePage": 15,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז נוזל כלים",
+    "variant": "תפוחים",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "barcode": "7290014400009",
+    "summary": "נוזל כלים בניחוח תפוחים.",
+    "description": "נוזל כלים של Glänz בניחוח תפוחים, באריזת 750 מ״ל."
+  },
+  {
+    "slug": "glanz-aroma-floor-passionfruit-2l",
+    "sourcePage": 16,
+    "brand": "glanz",
+    "category": "home",
+    "name": "ארומה בניחוח פסיפלורה מרוכז",
+    "variant": "שטיפת רצפות",
+    "sizes": [
+      "2 ליטר"
+    ],
+    "barcode": "7290014400160",
+    "summary": "נוזל מרוכז לשטיפת רצפות בניחוח פסיפלורה.",
+    "description": "נוזל מרוכז לשטיפת רצפות מסדרת Aroma של Glänz בניחוח פסיפלורה, באריזת 2 ליטר."
+  },
+  {
+    "slug": "glanz-aroma-floor-honeysuckle-2l",
+    "sourcePage": 17,
+    "brand": "glanz",
+    "category": "home",
+    "name": "ארומה בניחוח יערת דבש מרוכז",
+    "variant": "שטיפת רצפות",
+    "sizes": [
+      "2 ליטר"
+    ],
+    "barcode": "7290014400078",
+    "summary": "נוזל מרוכז לשטיפת רצפות בניחוח יערת דבש.",
+    "description": "נוזל מרוכז לשטיפת רצפות מסדרת Aroma של Glänz בניחוח יערת דבש, באריזת 2 ליטר."
+  },
+  {
+    "slug": "glanz-aroma-floor-musk-2l",
+    "sourcePage": 18,
+    "brand": "glanz",
+    "category": "home",
+    "name": "ארומה בניחוח מסק מרוכז",
+    "variant": "שטיפת רצפות",
+    "sizes": [
+      "2 ליטר"
+    ],
+    "barcode": "7290014400153",
+    "summary": "נוזל מרוכז לשטיפת רצפות בניחוח מסק.",
+    "description": "נוזל מרוכז לשטיפת רצפות מסדרת Aroma של Glänz בניחוח מסק, באריזת 2 ליטר."
+  },
+  {
+    "slug": "glanz-window-cleaner-1l",
+    "sourcePage": 19,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז מנקה חלונות",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400115",
+    "summary": "תרסיס לניקוי חלונות ומשטחי זכוכית.",
+    "description": "מנקה חלונות של Glänz באריזת 1 ליטר עם ראש ריסוס, לניקוי חלונות ומשטחי זכוכית."
+  },
+  {
+    "slug": "glanz-aluminum-cleaner-1l",
+    "sourcePage": 20,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז מנקה אלומיניום",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400467",
+    "summary": "מנקה ייעודי לכלי אלומיניום.",
+    "description": "מנקה אלומיניום של Glänz באריזת 1 ליטר, לניקוי משטחים וכלים מאלומיניום."
+  },
+  {
+    "slug": "glanz-toilet-cleaner-1l",
+    "sourcePage": 21,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "גלאנז מנקה אסלות",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400023",
+    "summary": "מנקה אסלות באריזת 1 ליטר.",
+    "description": "מנקה אסלות של Glänz באריזת 1 ליטר, לניקוי שירותים."
+  },
+  {
+    "slug": "glanz-bathroom-master-1l",
+    "sourcePage": 22,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "גלאנז מסטר אמבטיה",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "summary": "מנקה לאמבטיה ולמשטחי חדרי רחצה.",
+    "description": "מסטר אמבטיה של Glänz באריזת 1 ליטר, לניקוי אמבטיות ומשטחי חדרי רחצה."
+  },
+  {
+    "slug": "glanz-sterili-gel-10ml",
+    "sourcePage": 23,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז סטרילי ג׳ל",
+    "variant": "אלכוהול",
+    "sizes": [
+      "10 מ״ל"
+    ],
+    "barcode": "7290014400337",
+    "summary": "ג׳ל ידיים על בסיס אלכוהול, אריזת כיס.",
+    "description": "ג׳ל לחיטוי ידיים על בסיס אלכוהול מסדרת Sterili של Glänz, באריזת כיס של 10 מ״ל.",
+    "hazard": "alcohol"
+  },
+  {
+    "slug": "glanz-sterili-gel-500ml",
+    "sourcePage": 24,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז סטרילי ג׳ל",
+    "variant": "אלכוהול",
+    "sizes": [
+      "500 מ״ל"
+    ],
+    "barcode": "7290014400320",
+    "summary": "ג׳ל ידיים על בסיס אלכוהול עם משאבה.",
+    "description": "ג׳ל לחיטוי ידיים על בסיס אלכוהול מסדרת Sterili של Glänz, באריזת 500 מ״ל עם משאבה.",
+    "hazard": "alcohol"
+  },
+  {
+    "slug": "glanz-sterili-spray-350ml",
+    "sourcePage": 25,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז סטרילי ספריי",
+    "variant": "אלכוהול",
+    "sizes": [
+      "350 מ״ל"
+    ],
+    "barcode": "7290014400313",
+    "summary": "ספריי חיטוי על בסיס אלכוהול.",
+    "description": "ספריי לחיטוי על בסיס אלכוהול מסדרת Sterili של Glänz, באריזת 350 מ״ל.",
+    "hazard": "alcohol"
+  },
+  {
+    "slug": "glanz-hand-soap-purple-1l",
+    "sourcePage": 26,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז אל סבון לידיים",
+    "variant": "סגול",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400382",
+    "summary": "סבון נוזלי לידיים עם משאבה, בגוון סגול.",
+    "description": "אל סבון נוזלי לידיים של Glänz בגוון סגול, באריזת 1 ליטר עם משאבה."
+  },
+  {
+    "slug": "glanz-hand-soap-blue-1l",
+    "sourcePage": 27,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז אל סבון לידיים",
+    "variant": "כחול",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400368",
+    "summary": "סבון נוזלי לידיים עם משאבה, בגוון כחול.",
+    "description": "אל סבון נוזלי לידיים של Glänz בגוון כחול, באריזת 1 ליטר עם משאבה."
+  },
+  {
+    "slug": "glanz-hand-soap-green-1l",
+    "sourcePage": 28,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז אל סבון לידיים",
+    "variant": "ירוק",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400375",
+    "summary": "סבון נוזלי לידיים עם משאבה, בגוון ירוק.",
+    "description": "אל סבון נוזלי לידיים של Glänz בגוון ירוק, באריזת 1 ליטר עם משאבה."
+  },
+  {
+    "slug": "glanz-hand-soap-pink-1l",
+    "sourcePage": 29,
+    "brand": "glanz",
+    "category": "hand-care",
+    "name": "גלאנז אל סבון לידיים",
+    "variant": "ורוד",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400405",
+    "summary": "סבון נוזלי לידיים עם משאבה, בגוון ורוד.",
+    "description": "אל סבון נוזלי לידיים של Glänz בגוון ורוד, באריזת 1 ליטר עם משאבה."
+  },
+  {
+    "slug": "glanz-all-purpose-gel",
+    "sourcePage": 30,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז גל לניקוי כללי",
+    "sizes": [],
+    "barcode": "7290014400351",
+    "summary": "ג׳ל לניקוי כללי של משטחים.",
+    "description": "ג׳ל לניקוי כללי של Glänz באריזת צנצנת עם מכסה הברגה."
+  },
+  {
+    "slug": "glanz-dish-paste-20-3-5l",
+    "sourcePage": 31,
+    "brand": "glanz",
+    "category": "home",
+    "name": "גלאנז משחת כלים 20%",
+    "sizes": [
+      "3.5 ליטר"
+    ],
+    "barcode": "7290014400092",
+    "summary": "משחת כלים 20% בדלי 3.5 ליטר.",
+    "description": "משחת כלים 20% של Glänz בדלי 3.5 ליטר, לשטיפת כלים ידנית."
+  },
+  {
+    "slug": "heidy-hydrochloric-acid-10-4l",
+    "sourcePage": 32,
+    "brand": "heidy",
+    "category": "sanitary",
+    "name": "האיידי חומצת מלח 10%",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400771",
+    "summary": "חומצת מלח 10% באריזת 4 ליטר.",
+    "description": "חומצת מלח בריכוז 10% של Heidy, באריזת 4 ליטר.",
+    "hazard": "acid"
+  },
+  {
+    "slug": "heidy-floor-cleaner-pine-4l",
+    "sourcePage": 33,
+    "brand": "heidy",
+    "category": "home",
+    "name": "האיידי נוזל לשטיפת רצפות",
+    "variant": "אורנים",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400863",
+    "summary": "נוזל לשטיפת רצפות בניחוח אורנים.",
+    "description": "נוזל לשטיפת רצפות של Heidy בניחוח אורנים, באריזת 4 ליטר עם ידית אחיזה."
+  },
+  {
+    "slug": "heidy-floor-cleaner-pazuka-4l",
+    "sourcePage": 34,
+    "brand": "heidy",
+    "category": "home",
+    "name": "האיידי נוזל לשטיפה",
+    "variant": "פזוקה",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400788",
+    "summary": "נוזל לשטיפת רצפות בניחוח פזוקה.",
+    "description": "נוזל לשטיפה של Heidy בניחוח פזוקה, באריזת 4 ליטר עם ידית אחיזה."
+  },
+  {
+    "slug": "heidy-toilet-cleaner-4l",
+    "sourcePage": 35,
+    "brand": "heidy",
+    "category": "sanitary",
+    "name": "האיידי מנקה אסלות",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400764",
+    "summary": "מנקה אסלות באריזה גדולה.",
+    "description": "מנקה אסלות של Heidy באריזת 4 ליטר עם ידית אחיזה, לשימוש בבית ובמוסדות."
+  },
+  {
+    "slug": "heidy-window-cleaner-4l",
+    "sourcePage": 36,
+    "brand": "heidy",
+    "category": "home",
+    "name": "האיידי מנקה חלונות",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400818",
+    "summary": "מנקה חלונות באריזת מילוי גדולה.",
+    "description": "מנקה חלונות של Heidy באריזת 4 ליטר עם ידית אחיזה, לניקוי חלונות ומשטחי זכוכית."
+  },
+  {
+    "slug": "heidy-dish-liquid-4l",
+    "sourcePage": 37,
+    "brand": "heidy",
+    "category": "home",
+    "name": "האיידי נוזל כלים",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400856",
+    "summary": "נוזל כלים באריזה גדולה.",
+    "description": "נוזל כלים של Heidy באריזת 4 ליטר עם ידית אחיזה, מתאים למטבחים ולמוסדות."
+  },
+  {
+    "slug": "heidy-hand-soap-4l",
+    "sourcePage": 38,
+    "brand": "heidy",
+    "category": "hand-care",
+    "name": "האיידי אל סבון לידיים",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400801",
+    "summary": "סבון נוזלי לידיים באריזת מילוי גדולה.",
+    "description": "אל סבון נוזלי לידיים של Heidy באריזת 4 ליטר, מתאים לחידוש מתקנים ולשימוש מוסדי."
+  },
+  {
+    "slug": "heidy-dish-paste-18l",
+    "sourcePage": 39,
+    "brand": "heidy",
+    "category": "industrial",
+    "name": "האיידי משחת כלים",
+    "sizes": [
+      "18 ליטר"
+    ],
+    "barcode": "7290014400849",
+    "summary": "משחת כלים בדלי 18 ליטר לשימוש מוסדי.",
+    "description": "משחת כלים של Heidy בדלי 18 ליטר, מתאימה למטבחים מוסדיים ולשימוש בכמויות גדולות."
+  },
+  {
+    "slug": "heidy-dish-paste-3-5l",
+    "sourcePage": 40,
+    "brand": "heidy",
+    "category": "home",
+    "name": "האיידי משחת כלים",
+    "sizes": [
+      "3.5 ליטר"
+    ],
+    "barcode": "7290014400832",
+    "summary": "משחת כלים בדלי 3.5 ליטר.",
+    "description": "משחת כלים של Heidy בדלי 3.5 ליטר, לשטיפת כלים ידנית."
+  },
+  {
+    "slug": "glanz-garage-hand-paste-1l",
+    "sourcePage": 41,
+    "brand": "glanz",
+    "category": "industrial",
+    "name": "משחת ניקוי ידיים למוסכים",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "barcode": "7290014400696",
+    "summary": "משחת ניקוי ידיים למוסכים ולעבודה מלוכלכת.",
+    "description": "משחת ניקוי ידיים מסדרת VIX של Glänz באריזת 1 ליטר, מיועדת למוסכים ולמקצועות עם לכלוך עיקש.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "glanz-industrial-hand-gel-4l",
+    "sourcePage": 42,
+    "brand": "glanz",
+    "category": "industrial",
+    "name": "ג׳ל לניקוי ידיים למוסכים ולתעשייה",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400689",
+    "summary": "ג׳ל לניקוי ידיים למוסכים ולתעשייה, עם משאבה.",
+    "description": "ג׳ל לניקוי ידיים מסדרת VIX של Glänz באריזת 4 ליטר עם משאבה, למוסכים ולתעשייה.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "vix-degreaser-cs7-18l",
+    "sourcePage": 43,
+    "brand": "vix",
+    "category": "industrial",
+    "name": "VIX מסיר שומנים CS-7",
+    "sizes": [
+      "18 ליטר"
+    ],
+    "barcode": "7290014400726",
+    "summary": "מסיר שומנים מקצועי בג׳ריקן 18 ליטר.",
+    "description": "מסיר שומנים מקצועי VIX CS-7 בג׳ריקן 18 ליטר, לשימוש תעשייתי ומוסדי.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "heidy-degreaser-4l",
+    "sourcePage": 44,
+    "brand": "heidy",
+    "category": "industrial",
+    "name": "האיידי מסיר שומנים",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400825",
+    "summary": "מסיר שומנים באריזת 4 ליטר.",
+    "description": "מסיר שומנים של Heidy באריזת 4 ליטר עם ידית אחיזה, למטבחים ולשימוש מוסדי.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "vix-car-shampoo-18l",
+    "sourcePage": 45,
+    "brand": "vix",
+    "category": "industrial",
+    "name": "וויקס שמפו לשטיפת רכב",
+    "sizes": [
+      "18 ליטר"
+    ],
+    "barcode": "7290014400702",
+    "summary": "שמפו לשטיפת רכב בג׳ריקן 18 ליטר.",
+    "description": "שמפו לשטיפת רכב מסדרת VIX בג׳ריקן 18 ליטר, לשימוש מקצועי בשטיפות רכב ובצי רכבים.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "vix-sky-car-polish-18l",
+    "sourcePage": 46,
+    "brand": "vix",
+    "category": "industrial",
+    "name": "וויקס סקאי מבריק לרכב",
+    "sizes": [
+      "18 ליטר"
+    ],
+    "barcode": "7290014400719",
+    "summary": "מבריק לרכב בג׳ריקן 18 ליטר.",
+    "description": "וויקס סקאי — מבריק לרכב מסדרת VIX בג׳ריקן 18 ליטר, לשימוש מקצועי.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "vix-vixifoam-formwork-soap-18l",
+    "sourcePage": 47,
+    "brand": "vix",
+    "category": "industrial",
+    "name": "וויקסיפום (Vixifoam) סבון בטקל",
+    "variant": "לאיטום ובידוד",
+    "sizes": [
+      "18 ליטר"
+    ],
+    "summary": "סבון בטקל מקצועי בג׳ריקן 18 ליטר.",
+    "description": "וויקסיפום (Vixifoam) סבון בטקל מסדרת VIX בג׳ריקן 18 ליטר, לשימוש תעשייתי.",
+    "hazard": "industrial"
+  },
+  {
+    "slug": "vix-hydrochloric-acid-32-18l",
+    "sourcePage": 48,
+    "brand": "vix",
+    "category": "industrial",
+    "name": "וויקס חומצת מלח 32%",
+    "sizes": [
+      "18 ליטר"
+    ],
+    "barcode": "7290014400733",
+    "summary": "חומצת מלח 32% בג׳ריקן 18 ליטר.",
+    "description": "חומצת מלח בריכוז 32% מסדרת VIX בג׳ריקן 18 ליטר, לשימוש תעשייתי ומוסדי.",
+    "hazard": "acid"
+  },
+  {
+    "slug": "vix-hydrochloric-acid-32-4l",
+    "sourcePage": 49,
+    "brand": "vix",
+    "category": "industrial",
+    "name": "וויקס חומצת מלח 32%",
+    "sizes": [
+      "4 ליטר"
+    ],
+    "barcode": "7290014400734",
+    "summary": "חומצת מלח 32% באריזת 4 ליטר.",
+    "description": "חומצת מלח בריכוז 32% מסדרת VIX באריזת 4 ליטר עם ידית אחיזה, לשימוש תעשייתי ומוסדי.",
+    "hazard": "acid"
+  },
+  {
+    "slug": "glanz-fabric-softener-honey-flowers-1l",
+    "sourcePage": 50,
+    "brand": "glanz",
+    "category": "laundry",
+    "name": "מבשם גלאנז",
+    "variant": "פרחי דבש",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "summary": "מבשם לכביסה בניחוח פרחי דבש.",
+    "description": "מבשם כביסה של Glänz בניחוח פרחי דבש, באריזת 1 ליטר."
+  },
+  {
+    "slug": "glanz-fabric-softener-citrus-1l",
+    "sourcePage": 51,
+    "brand": "glanz",
+    "category": "laundry",
+    "name": "מבשם גלאנז",
+    "variant": "פרדסים",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "summary": "מבשם לכביסה בניחוח פרדסים.",
+    "description": "מבשם כביסה של Glänz בניחוח פרדסים, באריזת 1 ליטר."
+  },
+  {
+    "slug": "glanz-fabric-softener-wildflowers-1l",
+    "sourcePage": 52,
+    "brand": "glanz",
+    "category": "laundry",
+    "name": "מבשם גלאנז",
+    "variant": "פרחי בר",
+    "sizes": [
+      "1 ליטר"
+    ],
+    "summary": "מבשם לכביסה בניחוח פרחי בר.",
+    "description": "מבשם כביסה של Glänz בניחוח פרחי בר, באריזת 1 ליטר."
+  },
+  {
+    "slug": "glanz-foam-shower-kalk-750ml",
+    "sourcePage": 53,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "קצף לניקוי וחידוש מקלחון",
+    "variant": "KALK",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "summary": "קצף לניקוי וחידוש מקלחון.",
+    "description": "קצף לניקוי וחידוש מקלחון בסדרת KALK של Glänz, באריזת ספריי 750 מ״ל."
+  },
+  {
+    "slug": "glanz-foam-degreaser-750ml",
+    "sourcePage": 54,
+    "brand": "glanz",
+    "category": "home",
+    "name": "קצף מסיר שומנים",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "summary": "קצף מסיר שומנים באריזת ספריי.",
+    "description": "קצף מסיר שומנים של Glänz באריזת ספריי 750 מ״ל."
+  },
+  {
+    "slug": "glanz-foam-limax-750ml",
+    "sourcePage": 55,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "קצף ניקוי אקונומיקה ליימקס",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "summary": "קצף ניקוי על בסיס אקונומיקה ליימקס.",
+    "description": "קצף ניקוי אקונומיקה ליימקס של Glänz באריזת ספריי 750 מ״ל.",
+    "hazard": "bleach"
+  },
+  {
+    "slug": "glanz-foam-faucet-kalk-750ml",
+    "sourcePage": 56,
+    "brand": "glanz",
+    "category": "sanitary",
+    "name": "קצף מנקה ומבריק ברזים",
+    "variant": "KALK",
+    "sizes": [
+      "750 מ״ל"
+    ],
+    "summary": "קצף לניקוי והברקת ברזים.",
+    "description": "קצף מנקה ומבריק ברזים בסדרת KALK של Glänz, באריזת ספריי 750 מ״ל."
+  }
+]
