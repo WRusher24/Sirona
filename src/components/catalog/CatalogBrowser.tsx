@@ -3,9 +3,9 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { PackageSearch, RotateCcw, Search } from "lucide-react";
 import {
-  BRANDS,
   CATEGORIES,
-  PRODUCTS,
+  brandHref,
+  productsByBrand,
   getProductBySlug,
   productTitle,
   type BrandId,
@@ -15,7 +15,6 @@ import {
 import ProductCard from "./ProductCard";
 import ProductModal from "./ProductModal";
 
-type BrandFilter = BrandId | "all";
 type CategoryFilter = CategoryId | "all";
 
 function pill(active: boolean) {
@@ -26,20 +25,26 @@ function pill(active: boolean) {
   }`;
 }
 
-export default function CatalogBrowser({ initialSlug }: { initialSlug?: string }) {
-  const [brand, setBrand] = useState<BrandFilter>("all");
+export default function CatalogBrowser({
+  brand,
+  initialSlug,
+}: {
+  brand: BrandId;
+  initialSlug?: string;
+}) {
+  const products = useMemo(() => productsByBrand(brand), [brand]);
+  const basePath = brandHref(brand);
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [query, setQuery] = useState("");
   const [openSlug, setOpenSlug] = useState<string | null>(
-    getProductBySlug(initialSlug) ? (initialSlug as string) : null
+    getProductBySlug(initialSlug)?.brand === brand ? (initialSlug as string) : null
   );
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const normalizedQuery = query.trim().toLowerCase();
 
   const matches = useCallback(
-    (p: CatalogProduct, b: BrandFilter, c: CategoryFilter) => {
-      if (b !== "all" && p.brand !== b) return false;
+    (p: CatalogProduct, c: CategoryFilter) => {
       if (c !== "all" && p.category !== c) return false;
       if (!normalizedQuery) return true;
       const haystack = `${productTitle(p)} ${p.summary} ${p.barcode ?? ""}`.toLowerCase();
@@ -49,36 +54,34 @@ export default function CatalogBrowser({ initialSlug }: { initialSlug?: string }
   );
 
   const visible = useMemo(
-    () => PRODUCTS.filter((p) => matches(p, brand, category)),
-    [matches, brand, category]
+    () => products.filter((p) => matches(p, category)),
+    [products, matches, category]
   );
 
-  // Pill counts reflect the *other* active filter, so users see what they will get.
-  const brandCount = (id: BrandFilter) =>
-    PRODUCTS.filter((p) => matches(p, id, category)).length;
+  // Only offer categories this brand actually has; counts follow the search box.
   const categoryCount = (id: CategoryFilter) =>
-    PRODUCTS.filter((p) => matches(p, brand, id)).length;
+    products.filter((p) => matches(p, id)).length;
+  const categories = CATEGORIES.filter((c) => products.some((p) => p.category === c.id));
 
   const open = (product: CatalogProduct, trigger: HTMLElement) => {
     triggerRef.current = trigger;
     setOpenSlug(product.slug);
-    window.history.replaceState(null, "", `/catalog?product=${product.slug}`);
+    window.history.replaceState(null, "", `${basePath}?product=${product.slug}`);
   };
 
   const close = useCallback(() => {
     setOpenSlug(null);
-    window.history.replaceState(null, "", "/catalog");
+    window.history.replaceState(null, "", basePath);
     triggerRef.current?.focus();
-  }, []);
+  }, [basePath]);
 
   const reset = () => {
-    setBrand("all");
     setCategory("all");
     setQuery("");
   };
 
   const openProduct = getProductBySlug(openSlug);
-  const filtersActive = brand !== "all" || category !== "all" || normalizedQuery !== "";
+  const filtersActive = category !== "all" || normalizedQuery !== "";
 
   return (
     <>
@@ -100,35 +103,8 @@ export default function CatalogBrowser({ initialSlug }: { initialSlug?: string }
           />
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[auto_1fr] lg:gap-10">
-          <fieldset>
-            <legend className="mb-2.5 text-xs font-extrabold uppercase tracking-wide text-slate-400">
-              מותג
-            </legend>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-pressed={brand === "all"}
-                onClick={() => setBrand("all")}
-                className={pill(brand === "all")}
-              >
-                הכל
-              </button>
-              {BRANDS.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  aria-pressed={brand === b.id}
-                  onClick={() => setBrand(b.id)}
-                  className={pill(brand === b.id)}
-                >
-                  <span dir="ltr">{b.label}</span>
-                  <span className="text-xs opacity-70">{brandCount(b.id)}</span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
+        {categories.length > 1 && (
+        <div className="mt-6">
           <fieldset>
             <legend className="mb-2.5 text-xs font-extrabold uppercase tracking-wide text-slate-400">
               קטגוריה
@@ -142,7 +118,7 @@ export default function CatalogBrowser({ initialSlug }: { initialSlug?: string }
               >
                 כל הקטגוריות
               </button>
-              {CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <button
                   key={c.id}
                   type="button"
@@ -157,13 +133,14 @@ export default function CatalogBrowser({ initialSlug }: { initialSlug?: string }
             </div>
           </fieldset>
         </div>
+        )}
       </div>
 
       {/* ---------------------------------------------------------- results */}
       <div className="mt-8 flex items-center justify-between gap-4">
         <p className="text-sm font-bold text-slate-500" role="status" aria-live="polite">
-          {visible.length === PRODUCTS.length
-            ? `מציג את כל ${PRODUCTS.length} המוצרים`
+          {visible.length === products.length
+            ? `מציג את כל ${products.length} המוצרים`
             : `נמצאו ${visible.length} מוצרים`}
         </p>
         {filtersActive && (

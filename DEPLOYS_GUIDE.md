@@ -272,7 +272,12 @@ change is live. To roll back, open a previous deployment and choose
 
 ## 9. Product Catalog (קטלוג מוצרים)
 
-The public catalog lives at **`/catalog`** (nav item *קטלוג מוצרים*). It is a
+The public catalog is split per brand: **`/catalog/glanz`**, **`/catalog/heidy`**
+and **`/catalog/vix`** (nav item *קטלוג מוצרים* opens a dropdown with the three
+brands). `/catalog` is a small hub that links to them; old
+`/catalog?product=<slug>` links redirect to the right brand page. A brand page
+lists only that brand's products (category filter + search) and its texts live in
+`BRANDS` in `src/lib/catalog.ts`. It is a
 B2B showcase only — there is no cart or checkout. Each product opens a detail
 dialog whose main button, *צור קשר לגבי מוצר זה*, goes to
 `/contact?product=<slug>` where the inquiry subject and message are pre-filled
@@ -303,8 +308,8 @@ DATABASE_URL=postgresql://u:p@127.0.0.1:5432/app_db npm run build
 DATABASE_URL=postgresql://u:p@127.0.0.1:5432/app_db npm run start
 ```
 
-Open http://localhost:3000/catalog and check: brand / category filters and
-search, opening a product (URL becomes `/catalog?product=<slug>`, `Esc`
+Open http://localhost:3000/catalog and check: the three brand pages, the
+category filter and search, opening a product (URL becomes `/catalog/<brand>?product=<slug>`, `Esc`
 closes it), and that *צור קשר לגבי מוצר זה* lands on `/contact` with the
 product pre-filled. (Without a database the site falls back to its built-in
 texts; submitting the form needs a real `DATABASE_URL`.)

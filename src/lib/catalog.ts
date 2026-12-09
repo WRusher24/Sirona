@@ -20,11 +20,54 @@ export interface CatalogProduct {
   hazard?: HazardId;
 }
 
-export const BRANDS: { id: BrandId; label: string; tagClass: string }[] = [
-  { id: "glanz", label: "Glanz", tagClass: "bg-brand-50 text-brand-700 ring-brand-200" },
-  { id: "heidy", label: "Heidy", tagClass: "bg-slate-100 text-slate-700 ring-slate-200" },
-  { id: "vix", label: "VIX", tagClass: "bg-sky-50 text-sky-800 ring-sky-200" },
+export interface BrandInfo {
+  id: BrandId;
+  label: string;
+  tagClass: string;
+  /** One-line positioning shown on the brand hub and brand page hero. */
+  tagline: string;
+  /** Short paragraph under the brand page title. */
+  description: string;
+}
+
+export const BRANDS: BrandInfo[] = [
+  {
+    id: "glanz",
+    label: "Glanz",
+    tagClass: "bg-brand-50 text-brand-700 ring-brand-200",
+    tagline: "סטנדרט גרמני — ניקיון לבית ולמשפחה",
+    description:
+      "מוצרי הניקיון של Glanz מבוססים על ידע רב וחדשנות ויוצרו לפי סטנדרט גרמני: נוזלי כלים, שטיפת רצפות, אקונומיקה, סבונים, מבשמים ועוד.",
+  },
+  {
+    id: "heidy",
+    label: "Heidy",
+    tagClass: "bg-slate-100 text-slate-700 ring-slate-200",
+    tagline: "אריזות גדולות לבית, למטבח ולמוסדות",
+    description:
+      "מותג Heidy מציע מוצרי ניקיון באריזות משפחתיות ומוסדיות: נוזלי כלים ומשחות כלים, שטיפת רצפות, מנקי אסלות וחלונות, אל סבון, חומצת מלח ומסירי שומנים.",
+  },
+  {
+    id: "vix",
+    label: "VIX",
+    tagClass: "bg-sky-50 text-sky-800 ring-sky-200",
+    tagline: "מוצרים מקצועיים לתעשייה ולרכב",
+    description:
+      "סדרת VIX מיועדת לשימוש מקצועי בתעשייה, במוסכים ובשטיפת רכב: מסירי שומנים, שמפו ומבריק לרכב, חומצת מלח ועוד, באריזות גדולות.",
+  },
 ];
+
+export function brandHref(id: BrandId): string {
+  return `/catalog/${id}`;
+}
+
+export function getBrandById(id: string): BrandInfo | undefined {
+  return BRANDS.find((b) => b.id === id);
+}
+
+export function productsByBrand(id: BrandId): CatalogProduct[] {
+  return PRODUCTS.filter((p) => p.brand === id);
+}
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: "home", label: "ניקיון הבית והמטבח" },

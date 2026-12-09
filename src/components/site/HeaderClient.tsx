@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Factory, Lock, Menu, PhoneCall, X } from "lucide-react";
+import { ChevronDown, Factory, Lock, Menu, PhoneCall, X } from "lucide-react";
+import { BRANDS, brandHref } from "@/lib/catalog";
 import SiteLogo from "./SiteLogo";
 
 const NAV_ITEMS = [
   { href: "/", label: "בית" },
-  { href: "/catalog", label: "קטלוג מוצרים" },
   { href: "/private-label", label: "מותג פרטי וייצור" },
   { href: "/contact", label: "צור קשר" },
 ];
@@ -37,6 +37,7 @@ export default function HeaderClient({
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const catalogActive = pathname.startsWith("/catalog");
 
   return (
     <header
@@ -52,17 +53,48 @@ export default function HeaderClient({
         {/* Desktop nav */}
         <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label="ניווט ראשי">
           {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors ${
-                isActive(item.href)
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-600 hover:bg-mist hover:text-brand-700"
-              }`}
-            >
-              {item.label}
-            </Link>
+            <Fragment key={item.href}>
+              <Link
+                href={item.href}
+                className={`relative rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors ${
+                  isActive(item.href)
+                    ? "bg-brand-50 text-brand-700"
+                    : "text-slate-600 hover:bg-mist hover:text-brand-700"
+                }`}
+              >
+                {item.label}
+              </Link>
+              {item.href === "/" && (
+                <div className="group relative">
+                  <Link
+                    href="/catalog"
+                    className={`flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors ${
+                      catalogActive
+                        ? "bg-brand-50 text-brand-700"
+                        : "text-slate-600 hover:bg-mist hover:text-brand-700"
+                    }`}
+                  >
+                    קטלוג מוצרים
+                    <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                  </Link>
+                  <div className="invisible absolute start-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="min-w-44 rounded-2xl border border-brand-100 bg-white p-2 shadow-lift">
+                      {BRANDS.map((b) => (
+                        <Link
+                          key={b.id}
+                          href={brandHref(b.id)}
+                          className={`block rounded-xl px-4 py-2.5 text-start text-[15px] font-bold transition-colors hover:bg-brand-50 hover:text-brand-700 ${
+                            pathname.startsWith(brandHref(b.id)) ? "text-brand-700" : "text-slate-700"
+                          }`}
+                        >
+                          <span dir="ltr">{b.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </Fragment>
           ))}
         </nav>
 
@@ -99,23 +131,49 @@ export default function HeaderClient({
       {/* Mobile panel */}
       <div
         className={`overflow-hidden border-t border-brand-100 bg-white transition-[max-height,opacity] duration-300 lg:hidden ${
-          open ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[560px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="flex flex-col gap-1 px-4 py-4" aria-label="ניווט נייד">
           {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base font-semibold ${
-                isActive(item.href)
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-700 hover:bg-mist"
-              }`}
-            >
-              <Factory className="h-4 w-4 text-brand-400" />
-              {item.label}
-            </Link>
+            <Fragment key={item.href}>
+              <Link
+                href={item.href}
+                className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base font-semibold ${
+                  isActive(item.href)
+                    ? "bg-brand-50 text-brand-700"
+                    : "text-slate-700 hover:bg-mist"
+                }`}
+              >
+                <Factory className="h-4 w-4 text-brand-400" />
+                {item.label}
+              </Link>
+              {item.href === "/" && (
+                <div className="rounded-xl">
+                  <Link
+                    href="/catalog"
+                    className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base font-semibold ${
+                      catalogActive ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-mist"
+                    }`}
+                  >
+                    <Factory className="h-4 w-4 text-brand-400" />
+                    קטלוג מוצרים
+                  </Link>
+                  <div className="mt-1 flex gap-2 ps-11 pe-4 pb-1">
+                    {BRANDS.map((b) => (
+                      <Link
+                        key={b.id}
+                        href={brandHref(b.id)}
+                        dir="ltr"
+                        className="rounded-full border border-brand-200 bg-white px-4 py-1.5 text-sm font-bold text-brand-700 hover:bg-brand-50"
+                      >
+                        {b.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </Fragment>
           ))}
           <Link
             href="/admin"
